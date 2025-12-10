@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>坦克大戰 - Tank Battle</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #fff;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .header h1 {
+        font-size: 2.5rem;
+        background: linear-gradient(90deg, #4a7c4f, #FFD700);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        color: #aaa;
+        font-size: 1rem;
+      }
+
+      #game-container {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        border: 3px solid #4a7c4f;
+      }
+
+      .controls {
+        margin-top: 20px;
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .control-group {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 15px 25px;
+        border-radius: 10px;
+        backdrop-filter: blur(10px);
+      }
+
+      .control-group h3 {
+        font-size: 0.9rem;
+        color: #4a7c4f;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .control-group p {
+        font-size: 0.85rem;
+        color: #ccc;
+      }
+
+      .key {
+        display: inline-block;
+        background: #333;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 0.9rem;
+        margin: 0 2px;
+        border: 1px solid #555;
+      }
+
+      .footer {
+        margin-top: 30px;
+        color: #666;
+        font-size: 0.8rem;
+      }
+
+      .footer a {
+        color: #4a7c4f;
+        text-decoration: none;
+      }
+
+      .footer a:hover {
+        text-decoration: underline;
+      }
+
+      .legend {
+        margin-top: 15px;
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+        color: #ccc;
+      }
+
+      .legend-color {
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+      }
+
+      .player-color {
+        background: #4a7c4f;
+      }
+
+      .enemy-color {
+        background: #8b0000;
+      }
+
+      .brick-color {
+        background: #8B4513;
+      }
+
+      .steel-color {
+        background: #808080;
+      }
+
+      .base-color {
+        background: #FFD700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>🎖️ 坦克大戰</h1>
+      <p>經典坦克大戰遊戲 - 保護基地並消滅所有敵人</p>
+    </div>
+
+    <div id="game-container"></div>
+
+    <div class="controls">
+      <div class="control-group">
+        <h3>移動</h3>
+        <p>
+          <span class="key">↑</span> <span class="key">↓</span> <span class="key">←</span> <span class="key">→</span> 或
+          <span class="key">W</span> <span class="key">A</span> <span class="key">S</span> <span class="key">D</span>
+        </p>
+      </div>
+      <div class="control-group">
+        <h3>射擊</h3>
+        <p>
+          <span class="key">Space</span> 空白鍵
+        </p>
+      </div>
+      <div class="control-group">
+        <h3>遊戲目標</h3>
+        <p>消滅所有敵人坦克，保護基地！</p>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-color player-color"></div>
+        <span>玩家坦克</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color enemy-color"></div>
+        <span>敵人坦克</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color brick-color"></div>
+        <span>磚牆 (可摧毀)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color steel-color"></div>
+        <span>鐵牆 (不可摧毀)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color base-color"></div>
+        <span>基地 (需保護)</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>坦克大戰 - AI 輔助遊戲開發展示</p>
+    </div>
+
+    <script type="module" src="./standalone.js"></script>
+  </body>
+</html>
